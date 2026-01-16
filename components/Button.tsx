@@ -3,19 +3,42 @@ import { Text, TouchableOpacity, TouchableOpacityProps, View } from 'react-nativ
 
 type ButtonProps = {
   title: string;
+  variant?: 'primary' | 'secondary' | 'accent' | 'outline';
+  size?: 'sm' | 'md' | 'lg';
 } & TouchableOpacityProps;
 
-export const Button = forwardRef<View, ButtonProps>(({ title, ...touchableProps }, ref) => {
-  return (
-    <TouchableOpacity ref={ref} {...touchableProps} className={`${styles.button} ${touchableProps.className}`}>
-      <Text className={styles.buttonText}>{title}</Text>
-    </TouchableOpacity>
-  );
-});
+export const Button = forwardRef<View, ButtonProps>(
+  ({ title, variant = 'primary', size = 'md', ...touchableProps }, ref) => {
+    const variantStyles = {
+      primary: 'bg-primary',
+      secondary: 'bg-secondary',
+      accent: 'bg-accent',
+      outline: 'bg-transparent border-2 border-primary',
+    };
+
+    const sizeStyles = {
+      sm: 'px-md py-sm',
+      md: 'px-lg py-md',
+      lg: 'px-xl py-lg',
+    };
+
+    const textStyles = {
+      primary: 'text-white',
+      secondary: 'text-white',
+      accent: 'text-white',
+      outline: 'text-primary',
+    };
+
+    return (
+      <TouchableOpacity
+        ref={ref}
+        {...touchableProps}
+        className={`items-center rounded-md shadow-sm ${variantStyles[variant]} ${sizeStyles[size]} ${touchableProps.className || ''}`}
+      >
+        <Text className={`text-base font-semibold ${textStyles[variant]}`}>{title}</Text>
+      </TouchableOpacity>
+    );
+  }
+);
 
 Button.displayName = 'Button';
-
-const styles = {
-  button: 'items-center bg-indigo-500 rounded-[28px] shadow-md p-4',
-  buttonText: 'text-white text-lg font-semibold text-center',
-};
