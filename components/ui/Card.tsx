@@ -6,7 +6,7 @@ type CardProps = {
 
 export const Card = ({ children, className, ...props }: CardProps) => {
   return (
-    <View className={`p-lg rounded-lg bg-white shadow-md ${className || ''}`} {...props}>
+    <View className={`rounded-lg bg-white p-lg shadow-md ${className || ''}`} {...props}>
       {children}
     </View>
   );

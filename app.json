@@ -10,19 +10,7 @@
       "output": "static",
       "favicon": "./assets/favicon.png"
     },
-    "plugins": [
-      "expo-router",
-      "expo-font",
-      "expo-audio",
-      [
-        "expo-speech-recognition",
-        {
-          "microphonePermission": "Autoriser Bavardo à utiliser le microphone pour la reconnaissance vocale.",
-          "speechRecognitionPermission": "Autoriser Bavardo à utiliser la reconnaissance vocale.",
-          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
-        }
-      ]
-    ],
+    "plugins": ["expo-router", "expo-font", "expo-audio", "expo-speech-recognition"],
     "experiments": {
       "typedRoutes": true,
       "tsconfigPaths": true

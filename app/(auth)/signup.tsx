@@ -1,6 +1,6 @@
-import { Button } from '@/components/Button';
-import { Container } from '@/components/Container';
-import { Link, Stack, useRouter } from 'expo-router';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/layout/Container';
+import { Link, useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -11,7 +11,6 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-
 
 export default function SignUp() {
   const [name, setName] = useState('');
@@ -31,17 +30,16 @@ export default function SignUp() {
   };
 
   return (
-    <View className="bg-background flex-1">
-      <Stack.Screen options={{ title: 'Sign Up', headerShown: false }} />
+    <View className="flex-1 bg-background">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1">
         <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
           <Container>
-            <View className="py-xl flex-1 justify-center">
+            <View className="flex-1 justify-center py-xl">
               {/* Logo/Title */}
               <View className="mb-xl items-center">
-                <Text className="text-primary mb-sm text-4xl font-bold">Bavardo</Text>
+                <Text className="mb-sm text-4xl font-bold text-primary">Bavardo</Text>
                 <Text className="text-base text-gray-600">Create your account</Text>
               </View>
 
@@ -51,7 +49,7 @@ export default function SignUp() {
                 <View>
                   <Text className="mb-sm text-sm font-semibold text-gray-700">Full Name</Text>
                   <TextInput
-                    className="px-md py-md rounded-md border border-gray-300 bg-white text-base"
+                    className="rounded-md border border-gray-300 bg-white px-md py-md text-base"
                     placeholder="Enter your full name"
                     placeholderTextColor="#9E9E9E"
                     value={name}
@@ -65,7 +63,7 @@ export default function SignUp() {
                 <View>
                   <Text className="mb-sm text-sm font-semibold text-gray-700">Email</Text>
                   <TextInput
-                    className="px-md py-md rounded-md border border-gray-300 bg-white text-base"
+                    className="rounded-md border border-gray-300 bg-white px-md py-md text-base"
                     placeholder="Enter your email"
                     placeholderTextColor="#9E9E9E"
                     value={email}
@@ -80,7 +78,7 @@ export default function SignUp() {
                 <View>
                   <Text className="mb-sm text-sm font-semibold text-gray-700">Password</Text>
                   <TextInput
-                    className="px-md py-md rounded-md border border-gray-300 bg-white text-base"
+                    className="rounded-md border border-gray-300 bg-white px-md py-md text-base"
                     placeholder="Create a password"
                     placeholderTextColor="#9E9E9E"
                     value={password}
@@ -97,7 +95,7 @@ export default function SignUp() {
                     Confirm Password
                   </Text>
                   <TextInput
-                    className="px-md py-md rounded-md border border-gray-300 bg-white text-base"
+                    className="rounded-md border border-gray-300 bg-white px-md py-md text-base"
                     placeholder="Confirm your password"
                     placeholderTextColor="#9E9E9E"
                     value={confirmPassword}
@@ -112,8 +110,8 @@ export default function SignUp() {
                 <View className="mt-sm flex-row items-start">
                   <Text className="flex-1 text-xs text-gray-600">
                     By signing up, you agree to our{' '}
-                    <Text className="text-secondary font-semibold">Terms of Service</Text> and{' '}
-                    <Text className="text-secondary font-semibold">Privacy Policy</Text>
+                    <Text className="font-semibold text-secondary">Terms of Service</Text> and{' '}
+                    <Text className="font-semibold text-secondary">Privacy Policy</Text>
                   </Text>
                 </View>
 
@@ -138,7 +136,7 @@ export default function SignUp() {
                   <Text className="text-gray-600">Already have an account? </Text>
                   <Link href="/login" asChild>
                     <TouchableOpacity>
-                      <Text className="text-accent font-semibold">Login</Text>
+                      <Text className="font-semibold text-accent">Login</Text>
                     </TouchableOpacity>
                   </Link>
                 </View>

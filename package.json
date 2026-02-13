@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
-    "expo": "~54.0.31",
+    "expo": "~54.0.0",
     "expo-audio": "~1.1.1",
     "expo-constants": "~18.0.9",
     "expo-dev-client": "~6.0.20",
@@ -44,6 +44,7 @@
   "devDependencies": {
     "@babel/core": "^7.20.0",
     "@types/react": "~19.1.10",
+    "babel-preset-expo": "~54.0.9",
     "eslint": "^9.25.1",
     "eslint-config-expo": "~10.0.0",
     "eslint-config-prettier": "^10.1.2",

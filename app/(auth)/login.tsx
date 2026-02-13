@@ -1,6 +1,6 @@
-import { Button } from '@/components/Button';
-import { Container } from '@/components/Container';
-import { Link, Stack } from 'expo-router';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/layout/Container';
+import { Link } from 'expo-router';
 import { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -21,8 +21,7 @@ export default function Login() {
   };
 
   return (
-    <View className="bg-background flex-1">
-      <Stack.Screen options={{ title: 'Login', headerShown: false }} />
+    <View className="flex-1 bg-background p-4">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1">
@@ -30,7 +29,7 @@ export default function Login() {
           <View className="flex-1 justify-center">
             {/* Logo/Title */}
             <View className="mb-2xl items-center">
-              <Text className="text-primary mb-sm text-4xl font-bold">Bavardo</Text>
+              <Text className="mb-sm text-4xl font-bold text-primary">Bavardo</Text>
               <Text className="text-base text-gray-600">Welcome back!</Text>
             </View>
 
@@ -40,7 +39,7 @@ export default function Login() {
               <View>
                 <Text className="mb-sm text-sm font-semibold text-gray-700">Email</Text>
                 <TextInput
-                  className="px-md py-md rounded-md border border-gray-300 bg-white text-base"
+                  className="rounded-md border border-gray-300 bg-white px-md py-md text-base"
                   placeholder="Enter your email"
                   placeholderTextColor="#9E9E9E"
                   value={email}
@@ -55,7 +54,7 @@ export default function Login() {
               <View>
                 <Text className="mb-sm text-sm font-semibold text-gray-700">Password</Text>
                 <TextInput
-                  className="px-md py-md rounded-md border border-gray-300 bg-white text-base"
+                  className="rounded-md border border-gray-300 bg-white px-md py-md text-base"
                   placeholder="Enter your password"
                   placeholderTextColor="#9E9E9E"
                   value={password}
@@ -68,7 +67,7 @@ export default function Login() {
 
               {/* Forgot Password */}
               <TouchableOpacity>
-                <Text className="text-secondary text-right text-sm">Forgot password?</Text>
+                <Text className="text-right text-sm text-secondary">Forgot password?</Text>
               </TouchableOpacity>
 
               {/* Login Button */}
@@ -92,7 +91,7 @@ export default function Login() {
                 <Text className="text-gray-600">Don&apos;t have an account? </Text>
                 <Link href="/signup" asChild>
                   <TouchableOpacity>
-                    <Text className="text-accent font-semibold">Sign up</Text>
+                    <Text className="font-semibold text-accent">Sign up</Text>
                   </TouchableOpacity>
                 </Link>
               </View>

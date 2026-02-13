@@ -1,5 +1,5 @@
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export const Container = ({ children }: { children: React.ReactNode }) => {
-  return <SafeAreaView className="flex flex-1 p-lg bg-background">{children}</SafeAreaView>;
+  return <SafeAreaView className="flex flex-1 bg-background p-lg">{children}</SafeAreaView>;
 };

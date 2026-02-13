@@ -33,8 +33,7 @@ export const Button = forwardRef<View, ButtonProps>(
       <TouchableOpacity
         ref={ref}
         {...touchableProps}
-        className={`items-center rounded-md shadow-sm ${variantStyles[variant]} ${sizeStyles[size]} ${touchableProps.className || ''}`}
-      >
+        className={`items-center rounded-md shadow-sm ${variantStyles[variant]} ${sizeStyles[size]} ${touchableProps.className || ''}`}>
         <Text className={`text-base font-semibold ${textStyles[variant]}`}>{title}</Text>
       </TouchableOpacity>
     );
